@@ -1,0 +1,434 @@
+.dashboard-body {
+    background: #f4f7fc;
+    min-height: 100vh;
+}
+
+.dashboard-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.dashboard-header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: white;
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.header-content h1 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.header-content p {
+    color: #8f94fb;
+    font-size: 0.9rem;
+}
+
+.user-menu {
+    position: relative;
+}
+
+.avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4e54c8 0%, #8f94fb 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    width: 150px;
+    display: none;
+    z-index: 100;
+    overflow: hidden;
+}
+
+.dropdown-menu.show {
+    display: block;
+}
+
+.dropdown-item {
+    display: block;
+    padding: 12px 15px;
+    color: #333;
+    text-decoration: none;
+    transition: background 0.3s;
+    border-bottom: 1px solid #eee;
+}
+
+.dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.dropdown-item:hover {
+    background: #f4f7fc;
+    color: #4e54c8;
+}
+
+.dashboard-main {
+    padding: 2rem 0;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.info-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.info-card h3 {
+    margin-bottom: 1rem;
+    color: #16213e;
+    border-bottom: 2px solid #4e54c8;
+    padding-bottom: 0.5rem;
+}
+
+.info-item {
+    display: flex;
+    justify-content: between;
+    margin-bottom: 0.8rem;
+}
+
+.info-label {
+    font-weight: 500;
+    color: #666;
+    flex: 1;
+}
+
+.info-value {
+    font-weight: 600;
+    color: #16213e;
+}
+
+.action-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.action-card h3 {
+    margin-bottom: 1rem;
+    color: #16213e;
+    border-bottom: 2px solid #4e54c8;
+    padding-bottom: 0.5rem;
+}
+
+.action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #333;
+    transition: all 0.3s;
+    text-align: center;
+}
+
+.action-btn:hover {
+    background: #4e54c8;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.action-btn i {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.action-btn span {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.plans-section {
+    margin-bottom: 3rem;
+}
+
+.plans-section h2 {
+    color: #16213e;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #4e54c8;
+}
+
+.plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.plan-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    transition: transform 0.3s;
+    border-top: 4px solid #4e54c8;
+}
+
+.plan-card.mining {
+    border-top-color: #f7931a;
+}
+
+.plan-card:hover {
+    transform: translateY(-5px);
+}
+
+.plan-card h3 {
+    color: #16213e;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.plan-details {
+    margin-bottom: 1.5rem;
+}
+
+.plan-details p {
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #666;
+}
+
+.plan-details i {
+    color: #4e54c8;
+}
+
+.plan-card.mining .plan-details i {
+    color: #f7931a;
+}
+
+.btn-invest,
+.btn-mine {
+    background: linear-gradient(135deg, #4e54c8 0%, #8f94fb 100%);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s;
+    width: 100%;
+}
+
+.btn-mine {
+    background: linear-gradient(135deg, #f7931a 0%, #f9a43c 100%);
+}
+
+.btn-invest:hover {
+    background: linear-gradient(135deg, #3a3f99 0%, #7a7fda 100%);
+}
+
+.btn-mine:hover {
+    background: linear-gradient(135deg, #e28515 0%, #f59327 100%);
+}
+
+.charts-section {
+    margin-bottom: 2rem;
+}
+
+.charts-section h2 {
+    color: #16213e;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #4e54c8;
+}
+
+.charts-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 1.5rem;
+}
+
+.chart-placeholder {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.chart-placeholder p {
+    margin-bottom: 1rem;
+    color: #666;
+    font-weight: 500;
+}
+
+.fake-chart {
+    height: 200px;
+    background: #f8f9fa;
+    border-radius: 5px;
+    display: flex;
+    align-items: flex-end;
+    padding: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.chart-line {
+    width: 100%;
+    height: 2px;
+    background: #4e54c8;
+    position: relative;
+}
+
+.chart-line::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: 0;
+    right: 0;
+    height: 100px;
+    background: linear-gradient(to bottom, transparent, rgba(78, 84, 200, 0.1), transparent);
+    animation: chartAnimation 3s infinite;
+}
+
+.chart-bar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    height: 100%;
+    width: 100%;
+}
+
+.chart-bar::before {
+    content: '';
+    width: 20px;
+    background: #f7931a;
+    animation: barGrowth 2s infinite alternate;
+    margin: 0 5px;
+}
+
+@keyframes chartAnimation {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+@keyframes barGrowth {
+    0% { height: 30%; }
+    100% { height: 90%; }
+}
+
+.modal-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+.close-modal {
+    background: #6c757d;
+    color: white;
+}
+
+.close-modal:hover {
+    background: #5a6268;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .dashboard-header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .action-buttons {
+        grid-template-columns: 1fr;
+    }
+    
+    .plans-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .charts-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal-actions {
+        flex-direction: column;
+    }
+}
+.verification-banner {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.verification-banner a {
+    color: white;
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+.investment-amount {
+    margin: 15px 0;
+}
+
+.investment-amount label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.investment-amount input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.btn-invest.disabled, .btn-mine.disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+.btn-invest.disabled:hover, .btn-mine.disabled:hover {
+    background: #ccc;
+    transform: none;
+}

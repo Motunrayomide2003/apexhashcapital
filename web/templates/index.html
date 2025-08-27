@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="welcome-page">
+    <div class="container">
+        <div class="company-name">
+            <h2>APEXHASH CAPITAL</h2>
+        </div>
+        <div class="welcome-message">
+            <h2>You're welcome to ApexHash Capital mining and investment website</h2>
+            <p>In partnership with Riot platforms.</p>
+        </div>
+
+        <div class="scrolling-text-container">
+            <div class="scrolling-text">
+                We help you make generation wealth through mining and investing • 
+                Regulated by U.S. Securities and Exchange Commission (SEC) • 
+                Compliant with Financial Industry Regulatory Authority (FINRA) • 
+                Following Consumer Financial Protection Bureau (CFPB) guidelines •
+                Secure and transparent transactions • 
+                Professional mining infrastructure • 
+                High return investment plans
+            </div>
+        </div>
+
+        <div class="auth-buttons">
+            <a href="{{ url_for('signup') }}" class="btn btn-primary">Sign Up</a>
+            <a href="{{ url_for('login') }}" class="btn btn-secondary">Login</a>
+        </div>
+    </div>
+</div>
+
+<style>
+.scrolling-text-container {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 5px;
+    margin: 2rem 0;
+    border-left: 4px solid #4e54c8;
+}
+
+.scrolling-text {
+    white-space: nowrap;
+    animation: scrollText 25s linear infinite;
+    font-size: 16px;
+    font-weight: 500;
+    color: #333;
+    display: inline-block;
+    padding-right: 100%; /* Ensure text flows outside container */
+}
+
+@keyframes scrollText {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+/* Pause animation on hover */
+.scrolling-text:hover {
+    animation-play-state: paused;
+}
+</style>
+{% endblock %}

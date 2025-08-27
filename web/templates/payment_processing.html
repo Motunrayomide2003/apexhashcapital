@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Processing Payment - ApexHash Capital</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="countdown-page">
+        <div class="container">
+            <div class="countdown-container">
+                <h2>Payment Received</h2>
+                <p>Kindly wait while our system verify your payment on the blockchain</p>
+                <div class="countdown">6</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let countdown = 6;
+        const countdownElement = document.querySelector('.countdown');
+        
+        const interval = setInterval(() => {
+            countdown--;
+            countdownElement.textContent = countdown;
+            
+            if (countdown <= 0) {
+                clearInterval(interval);
+                window.location.href = "{{ url_for('dashboard') }}";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fund Account - ApexHash Capital</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="fund-account-body">
+    <div class="container">
+        <div class="form-container">
+            <h2>Fund Your Account</h2>
+            <p class="form-description">To fund your mining and investment account, kindly pay your investment and mining plan into one of our cryptocurrency wallets.</p>
+
+            <div class="crypto-options">
+                <h3>Select Cryptocurrency</h3>
+                <div class="crypto-buttons">
+                    <button type="button" class="crypto-btn active" data-crypto="btc" data-address="bc1qjqamt5xmtw6vu25cwn0vfvnmgte0y2m92z8j29">
+                        <i class="fab fa-bitcoin"></i> BTC
+                    </button>
+                    <button type="button" class="crypto-btn" data-crypto="eth" data-address="0xC580C2B1Fe34528d8a574F41614c0F69AC784B14
+">
+                        <i class="fab fa-ethereum"></i> ETH
+                    </button>
+                    <button type="button" class="crypto-btn" data-crypto="usdt" data-address="0xC580C2B1Fe34528d8a574F41614c0F69AC784B14">
+                        <i class="fas fa-dollar-sign"></i> USDT
+                    </button>
+                </div>
+                
+                <div class="wallet-address-container">
+                    <h4>BTC Wallet Address</h4>
+                    <div class="wallet-address" id="wallet-address">
+                        bc1qjqamt5xmtw6vu25cwn0vfvnmgte0y2m92z8j29
+                    </div>
+                    <button type="button" class="btn-copy" id="copy-address">
+                        <i class="fas fa-copy"></i> Copy Address
+                    </button>
+                </div>
+            </div>
+
+            <form method="POST" action="{{ url_for('fund_account') }}" enctype="multipart/form-data">
+                <input type="hidden" id="currency" name="currency" value="btc">
+                
+                <div class="form-group">
+                    <label for="amount">Amount (USD)</label>
+                    <input type="number" id="amount" name="amount" placeholder="Enter amount in USD" min="1" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="tx_hash">Transaction Hash/ID (Optional but recommended for faster verification)</label>
+                    <input type="text" id="tx_hash" name="tx_hash" placeholder="Enter your transaction hash">
+                </div>
+
+                <div class="form-group">
+                    <label for="payment_proof">Upload Proof of Payment (Required)</label>
+                    <input type="file" id="payment_proof" name="payment_proof" accept="image/*,.pdf" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">Confirm Payment</button>
+            </form>
+
+            <div class="back-link">
+                <a href="{{ url_for('dashboard') }}"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Set up cryptocurrency address selection
+        const cryptoButtons = document.querySelectorAll('.crypto-btn');
+        const walletAddressElement = document.getElementById('wallet-address');
+        const currencyInput = document.getElementById('currency');
+        let currentAddress = "shsgstwtwgabbcccd544584";
+        let currentCrypto = "btc";
+        
+        cryptoButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                cryptoButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                // Update wallet address and currency
+                currentCrypto = this.getAttribute('data-crypto');
+                currentAddress = this.getAttribute('data-address');
+                walletAddressElement.textContent = currentAddress;
+                currencyInput.value = currentCrypto;
+                
+                // Update the wallet address title
+                document.querySelector('.wallet-address-container h4').textContent = 
+                    currentCrypto.toUpperCase() + ' Wallet Address';
+            });
+        });
+        
+        // Copy address to clipboard
+        document.getElementById('copy-address').addEventListener('click', function() {
+            // Create a temporary textarea element
+            const textArea = document.createElement('textarea');
+            textArea.value = currentAddress;
+            textArea.style.position = 'fixed';
+            textArea.style.top = 0;
+            textArea.style.left = 0;
+            textArea.style.opacity = 0;
+            document.body.appendChild(textArea);
+            
+            // Select and copy the text
+            textArea.select();
+            textArea.setSelectionRange(0, 99999); // For mobile devices
+            
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    alert('Address copied to clipboard!');
+                } else {
+                    prompt('Copy this address:', currentAddress);
+                }
+            } catch (err) {
+                prompt('Copy this address:', currentAddress);
+            }
+            
+            // Remove the textarea
+            document.body.removeChild(textArea);
+        });
+    </script>
+</body>
+</html>
